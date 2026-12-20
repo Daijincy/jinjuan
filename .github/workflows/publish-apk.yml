@@ -1,0 +1,33 @@
+name: Publish JinJuan APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify APK
+        env:
+          APK_URL: "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/f34195e6afac4f258778179024d247b5.apk?lk3s=8e244e95&rcl=20261220105105BEFF4A8FF6465322710C&rrcfp=f512b60b&x-expires=1799032802&x-signature=pNCN9RBqbupLTPgfieh%2FD%2FkBEXg%3D"
+        run: |
+          curl -L --fail --retry 3 -o jinjuan-v4.5.2.apk "$APK_URL"
+          ls -lh jinjuan-v4.5.2.apk
+          echo "834b43accb826b3b3b969caba75d85e5f3a1fdb55ae082026ed7500db332dcde  jinjuan-v4.5.2.apk" | sha256sum -c -
+
+      - name: Upload to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v4.5.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v4.5.2 jinjuan-v4.5.2.apk --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create v4.5.2 jinjuan-v4.5.2.apk --repo "$GITHUB_REPOSITORY" --title "津卷 v4.5.2" --notes "津卷 v4.5.2 最新版 APK · versionCode 36"
+          fi
