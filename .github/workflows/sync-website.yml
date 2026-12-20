@@ -1,3 +1,4 @@
+# Sync official JinJuan site into standalone repo (perf pass 3)
 name: Sync website index
 
 on:
