@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jinjuan · JinJuan 津卷</title>
+<meta name="description" content="JinJuan 津卷 — AI 组卷与中考题库项目">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f7fb;
+    --card: rgba(255,255,255,.78);
+    --fg: #0d1b2a;
+    --muted: #5b6b7c;
+    --accent: #1668e3;
+    --line: rgba(13,27,42,.1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a1018;
+      --card: rgba(20,30,44,.78);
+      --fg: #eef4fb;
+      --muted: #93a4b8;
+      --accent: #6ea8ff;
+      --line: rgba(238,244,251,.12);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(1100px 600px at 50% -10%, rgba(22,104,227,.16), transparent 62%), var(--bg);
+    color: var(--fg);
+    font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+    display: grid;
+    place-items: center;
+    padding: 28px;
+  }
+  main {
+    width: min(860px, 100%);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: clamp(28px, 6vw, 64px);
+    box-shadow: 0 24px 80px rgba(13,27,42,.10);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: .18em;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(64px, 15vw, 148px);
+    line-height: .92;
+    letter-spacing: -.045em;
+    font-weight: 800;
+  }
+  .cn {
+    margin-top: 14px;
+    font-size: clamp(20px, 3.4vw, 30px);
+    letter-spacing: .35em;
+    color: var(--muted);
+  }
+  .rule { height: 1px; background: var(--line); margin: 34px 0; }
+  .lead { font-size: clamp(17px, 2.5vw, 22px); line-height: 1.75; margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .tags li {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer { margin-top: 38px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+  a:hover { color: var(--accent); border-color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">JINJUAN · GITHUB PAGE</div>
+  <h1>jinjuan</h1>
+  <div class="cn">津卷</div>
+  <div class="rule"></div>
+  <p class="lead">JinJuan 津卷 —— 面向中考复习的 AI 组卷工作台。从本地题库到同型变体、原创解析，再到可直接打印的矢量 PDF。</p>
+  <ul class="tags">
+    <li>AI 组卷</li>
+    <li>本地题库</li>
+    <li>同型变体</li>
+    <li>矢量 PDF</li>
+  </ul>
+  <footer>
+    <span>© 2026 Daijincy · jinjuan</span>
+    <a href="https://github.com/Daijincy/jinjuan">github.com/Daijincy/jinjuan</a>
+  </footer>
+</main>
+</body>
+</html>
