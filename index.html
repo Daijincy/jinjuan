@@ -49,7 +49,6 @@ color: var(--ivory);
 font-family: var(--serif);
 overflow-x: hidden;
 -webkit-font-smoothing: antialiased;
-text-rendering: optimizeLegibility;
 }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
@@ -181,6 +180,8 @@ padding: 96px clamp(28px, 5.4vw, 88px) 58px;
 opacity: 0; visibility: hidden; will-change: transform, opacity;
 pointer-events: none;
 }
+.scene.active { display: flex; }
+.scene.live { will-change: transform, opacity; }
 .scene-inner {
 width: min(1180px, 100%); display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
 align-items: center; gap: clamp(26px, 5vw, 76px); transform-style: preserve-3d;
@@ -620,6 +621,46 @@ html[data-theme="light"] .orbit-node.active { box-shadow: 0 12px 28px rgba(22,58
 html[data-theme="light"] .feature-list li { box-shadow: 0 8px 20px rgba(24,54,96,.05), inset 0 1px 0 rgba(255,255,255,.9); }
 .btn-primary { box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 10px 24px rgba(50,120,230,.22); }
 html[data-theme="light"] .btn-primary { box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 10px 24px rgba(20,54,100,.22); }
+html { scroll-behavior: smooth; }
+.float-chip, .studio-float, .pdf-float { animation: none !important; }
+.scroll-cue i::after { animation: none !important; opacity: 0; }
+.hero-title { filter: none !important; }
+.glass-chip { box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important; }
+html[data-theme="light"] .glass-chip { box-shadow: inset 0 1px 0 rgba(255,255,255,.95) !important; }
+.dot { box-shadow: none !important; }
+.feature-list li { box-shadow: none !important; }
+html[data-theme="light"] .feature-list li { box-shadow: inset 0 1px 0 rgba(255,255,255,.9) !important; }
+.nav { box-shadow: 0 10px 24px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.08) !important; }
+html[data-theme="light"] .nav { box-shadow: 0 10px 24px rgba(22,52,96,.09), inset 0 1px 0 rgba(255,255,255,.85) !important; }
+.nav-cta { box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 4px 12px rgba(121,184,255,.16) !important; }
+html[data-theme="light"] .nav-cta { box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 5px 14px rgba(19,52,98,.20) !important; }
+.btn-primary { box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 6px 14px rgba(50,120,230,.16) !important; }
+html[data-theme="light"] .btn-primary { box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 14px rgba(20,54,100,.16) !important; }
+.btn-ghost { box-shadow: none !important; }
+.brand-mark { box-shadow: inset 0 1px 0 rgba(255,255,255,.22) !important; }
+html[data-theme="light"] .brand-mark { box-shadow: inset 0 1px 0 rgba(255,255,255,.25) !important; }
+.sheet.front { box-shadow: 0 10px 22px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.5) !important; }
+.sheet.back-1, .sheet.back-2 { box-shadow: none !important; }
+html[data-theme="light"] .sheet.front { box-shadow: 0 10px 22px rgba(23,54,98,.14), 0 0 0 1px rgba(255,255,255,.6) inset !important; }
+.orbit-node { box-shadow: none !important; }
+.orbit-node.active { box-shadow: 0 8px 18px rgba(0,0,0,.32), 0 0 0 1px rgba(130,192,255,.25) !important; }
+html[data-theme="light"] .orbit-node.active { box-shadow: 0 8px 18px rgba(22,58,110,.12), 0 0 0 1px rgba(36,107,204,.20) !important; }
+.orbit-core { box-shadow: 0 0 24px rgba(90,155,255,.22), inset 0 0 18px rgba(115,180,255,.14) !important; }
+html[data-theme="light"] .orbit-core { box-shadow: 0 0 22px rgba(70,140,235,.16), inset 0 0 18px rgba(255,255,255,.65) !important; }
+.studio-shell { box-shadow: 0 14px 28px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.1) !important; }
+html[data-theme="light"] .studio-shell { box-shadow: 0 12px 26px rgba(22,54,98,.12), 0 0 0 1px rgba(255,255,255,.65), inset 0 1px 0 rgba(255,255,255,.98) !important; }
+.chat-row .bubble { box-shadow: none !important; }
+.terminal { box-shadow: 0 12px 24px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.07) !important; }
+html[data-theme="light"] .terminal { box-shadow: 0 12px 24px rgba(14,34,62,.2), inset 0 1px 0 rgba(255,255,255,.1) !important; }
+.pdf-float { box-shadow: 0 6px 14px rgba(0,0,0,.25), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .pdf-float { box-shadow: 0 6px 14px rgba(20,48,88,.14), inset 0 1px 0 #fff !important; }
+.cube-face { box-shadow: inset 0 0 24px rgba(104,168,255,.10) !important; }
+html[data-theme="light"] .cube-face { box-shadow: inset 0 0 24px rgba(120,175,255,.14) !important; }
+.cta-card { box-shadow: 0 16px 32px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.12) !important; }
+html[data-theme="light"] .cta-card { box-shadow: 0 16px 32px rgba(22,54,98,.13), inset 0 1px 0 rgba(255,255,255,.98) !important; }
+.scene .feature-list li { transition-duration: .5s, .5s, .2s, .2s !important; }
+.scene .reveal { transition-duration: .55s, .55s !important; }
+.progress-rail i { box-shadow: 0 0 8px rgba(121,184,255,.5); }
 @media (max-width: 760px) {
 .nav { top: 10px; width: calc(100% - 20px); padding: 8px 9px 8px 12px; border-radius: 16px; }
 .brand-mark { width: 30px; height: 30px; border-radius: 9px; }
@@ -1024,14 +1065,6 @@ html { scroll-behavior: auto; }
 <!-- ===== 固定 3D 舞台 ===== -->
 <div class="stage-wrap" id="top">
 <div class="stage" id="stage">
-<div class="ambient" aria-hidden="true">
-<div class="star-dust"></div>
-<div class="aurora a1"></div>
-<div class="aurora a2"></div>
-<div class="aurora a3"></div>
-<div class="portal"></div>
-<div class="camera-grid"></div>
-</div>
 <!-- ===== 场景 0：序章 ===== -->
 <section class="scene s0 active" data-scene="0">
 <div class="scene-inner">
@@ -1333,6 +1366,11 @@ orbitRX = orbitW * 0.355;
 orbitRY = orbitW * 0.275;
 }
 function updateOrbit(t) {
+if (orbitW <= 0 && orbitWrap) {
+orbitW = orbitWrap.clientWidth;
+orbitRX = orbitW * 0.355;
+orbitRY = orbitW * 0.275;
+}
 if (orbitW <= 0) return;
 var idx = Math.round(t * 6) % 6;
 for (var ni = 0; ni < nodes.length; ni++) {
@@ -1375,8 +1413,8 @@ var el = scenes[i];
 var r = ranges[i];
 var s = r[0], e = r[1];
 var t = clamp((pNow - s) / (e - s), 0, 1);
-var enter = i === 0 ? 1 : smooth((pNow - (s - 0.055)) / 0.07);
-var exit = i === scenes.length - 1 ? 1 : smooth(((e + 0.045) - pNow) / 0.065);
+var enter = i === 0 ? 1 : smooth((pNow - (s - 0.032)) / 0.045);
+var exit = i === scenes.length - 1 ? 1 : smooth(((e + 0.028) - pNow) / 0.042);
 var vis = Math.min(enter, exit);
 if (vis < 0.004) {
 if (el._vis !== 0) {
@@ -1385,8 +1423,9 @@ el._key = 'hidden';
 el._active = false;
 el.style.opacity = '0';
 el.style.visibility = 'hidden';
+el.style.display = 'none';
 el.style.pointerEvents = 'none';
-el.classList.remove('active');
+el.classList.remove('active', 'live');
 }
 continue;
 }
@@ -1401,6 +1440,8 @@ el._key = key;
 el._vis = vis;
 el.style.opacity = vis.toFixed(3);
 el.style.visibility = 'visible';
+el.style.display = 'flex';
+el.classList.add('live');
 el.style.pointerEvents = isActive ? 'auto' : 'none';
 el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
 if (isActive !== el._active) {
