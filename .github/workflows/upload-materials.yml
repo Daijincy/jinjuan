@@ -22,14 +22,23 @@ jobs:
           git lfs install
           git lfs track "素材/模型-1788946b.onnx" "素材/图片集-5264e231.zip"
 
-      - name: Download materials
+      - name: Download ONNX model
         run: |
           mkdir -p 素材
-          curl -L --fail --retry 3 -o "素材/模型-1788946b.onnx" "https://aka.doubaocdn.com/s/ZHDAeKbhNj"
-          curl -L --fail --retry 3 -o "素材/图片集-5264e231.zip" "https://aka.doubaocdn.com/s/PmvpUM99R3"
-          ls -lh 素材
+          for i in 1 2 3 4 5 6; do
+            curl --http1.1 -L --fail --retry 3 --retry-all-errors --retry-delay 2 -C - -o "素材/模型-1788946b.onnx" "https://aka.doubaocdn.com/s/ZHDAeKbhNj" && break
+            echo "model retry $i"; sleep 3
+          done
           echo "950070fd4a46e25d46db7c35d0ed77612d9063f70d4543c7c504f0da6a943a89  素材/模型-1788946b.onnx" | sha256sum -c -
+
+      - name: Download image dataset
+        run: |
+          for i in 1 2 3 4 5 6; do
+            curl --http1.1 -L --fail --retry 3 --retry-all-errors --retry-delay 2 -C - -o "素材/图片集-5264e231.zip" "https://aka.doubaocdn.com/s/PmvpUM99R3" && break
+            echo "zip retry $i"; sleep 3
+          done
           echo "019cfca5e84debcb744791d1aa447c793dece29199a5bf7bfe16ab7404c6de75  素材/图片集-5264e231.zip" | sha256sum -c -
+          ls -lh 素材
 
       - name: Commit and push
         run: |
