@@ -15,10 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download and verify APK
-        env:
-          APK_URL: "https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/e44177c8c7974eadb998aecfd5d2bc01.apk?lk3s=8e244e95&rcl=202612212126251B3F25743CD3AEB0CE5C&rrcfp=f512b60b&x-expires=1799157156&x-signature=88pfv%2BK5uUr91tFcKaeTa5%2FcEOY%3D"
         run: |
-          curl --http1.1 -L --fail --retry 5 --retry-all-errors --retry-delay 3 -o jinjuan-v5.3.0.apk "$APK_URL"
+          curl --http1.1 -L --fail --retry 5 --retry-all-errors --retry-delay 3 -o jinjuan-v5.3.0.apk "https://aka.doubaocdn.com/s/J4ZSwds7zj"
           ls -lh jinjuan-v5.3.0.apk
           echo "f749a71496e3bdec9b39fc67e5d1bb478a6d830b5146158154da7eaa2f0b4408  jinjuan-v5.3.0.apk" | sha256sum -c -
 
