@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>津卷 JinJuan · 把下一张试卷交给 AI</title>
-<meta name="description" content="津卷 JinJuan v5.3.0 —— 面向天津中考的 AI 组卷工作台。本地题库、同型变体、原创解析，在裸 Linux 沙箱里直接编译可复制文字的矢量 PDF。">
+<title>津卷 JinJuan · 天津中考本地离线题库 · 扫描与 AI 组卷</title>
+<meta name="description" content="津卷 JinJuan v6.1.4 —— 面向天津中考的本地离线题库。1626 道题库、1552 份真题与模拟资料、9007 页原卷，支持本地规则与 AI 组卷、拍照扫描、实时天气与 5934 句离线一言。">
 <meta name="theme-color" content="#070b13">
 <meta name="color-scheme" content="dark light">
 <script>
@@ -453,7 +453,7 @@ a { color: inherit; text-decoration: none; }
 .studio-glow { position: absolute; width: 58%; height: 58%; border-radius: 50%; background: radial-gradient(circle, rgba(97,162,255,.28), transparent 68%); filter: blur(40px); transform: translateZ(-80px); }
 
 /* ============================================================
-   场景 3 · 裸 Linux 沙箱
+   场景 3 · 学习工具与主页
    ============================================================ */
 .sandbox-visual { position: relative; height: min(64vh, 600px); display: grid; place-items: center; transform-style: preserve-3d; }
 .cube-orbit { position: relative; width: min(390px, 72vw); height: min(390px, 72vw); display: grid; place-items: center; transform-style: preserve-3d; }
@@ -530,11 +530,15 @@ a { color: inherit; text-decoration: none; }
 .cta-meta { position: relative; display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; margin-top: 22px; }
 .cta-actions { position: relative; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .cta-actions .btn-primary { padding: 17px 27px; font-size: 15px; }
-.cta-notes { position: relative; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-.cta-notes span { padding: 7px 11px; border-radius: 999px; border: 1px solid rgba(190,220,255,.13); background: rgba(255,255,255,.035); font: 400 10.5px/1.4 var(--sans); color: var(--muted); }
-.cta-notes b { margin-right: 5px; font-weight: 600; color: var(--ice); }
-html[data-theme="light"] .cta-notes span { color: rgba(18,42,72,.68); background: rgba(255,255,255,.55); border-color: rgba(24,58,104,.1); }
-html[data-theme="light"] .cta-notes b { color: #1d5bb8; }
+.cta-notes { position: relative; margin: 18px auto 0; max-width: 680px; padding: 11px 15px 12px; border-radius: 16px; border: 1px solid rgba(190,220,255,.13); background: rgba(255,255,255,.035); text-align: left; }
+.cta-notes-title { margin-bottom: 6px; font: 600 9.5px/1.4 var(--sans); letter-spacing: .16em; color: var(--ice); }
+.cta-notes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.cta-notes li { display: flex; align-items: baseline; gap: 8px; font: 400 10.5px/1.55 var(--sans); color: var(--muted); }
+.cta-notes b { flex: none; font-weight: 600; color: #f7f3ea; }
+html[data-theme="light"] .cta-notes { background: rgba(255,255,255,.55); border-color: rgba(24,58,104,.1); }
+html[data-theme="light"] .cta-notes-title { color: #1d5bb8; }
+html[data-theme="light"] .cta-notes li { color: rgba(18,42,72,.68); }
+html[data-theme="light"] .cta-notes b { color: #10243d; }
 .cta-foot { position: relative; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(210,231,255,.1); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font: 400 10.5px/1.5 var(--sans); color: var(--muted-2); }
 .cta-foot a { color: rgba(206,228,255,.68); border-bottom: 1px solid rgba(206,228,255,.18); padding-bottom: 1px; }
 .cta-foot a:hover { color: #fff; }
@@ -822,8 +826,10 @@ html[data-theme="light"] .cta-card { box-shadow: 0 16px 32px rgba(22,54,98,.13),
   .cta-meta { margin-top: 13px; gap: 6px; }
   .cta-actions { margin-top: 18px; gap: 8px; }
   .cta-actions .btn-primary { padding: 14px 20px; font-size: 13px; }
-  .cta-notes { margin-top: 10px; gap: 5px; }
-  .cta-notes span { padding: 4px 7px; font-size: 8px; }
+  .cta-notes { margin-top: 10px; padding: 7px 9px 8px; border-radius: 11px; }
+  .cta-notes-title { font-size: 8px; margin-bottom: 3px; }
+  .cta-notes ul { gap: 2px; }
+  .cta-notes li { gap: 5px; font-size: 8px; line-height: 1.45; }
   .cta-foot { margin-top: 14px; padding-top: 14px; font-size: 9px; }
   .cta-sha { display: none; }
   .scroll-cue { bottom: 10px; font-size: 8px; }
@@ -1032,7 +1038,7 @@ html[data-theme="light"] .studio-composer { background: rgba(255,255,255,.74); b
 html[data-theme="light"] .composer-text { color: rgba(18, 42, 72, .46); }
 html[data-theme="light"] .composer-send { color: #f2f8ff; background: linear-gradient(180deg, #1e477c, #0e2748); }
 
-/* 裸 Linux 沙箱 */
+/* 学习工具与主页 */
 html[data-theme="light"] .cube-ring { border-color: rgba(35, 90, 160, .2); }
 html[data-theme="light"] .cube-ring::before { border-color: rgba(35, 90, 160, .16); }
 html[data-theme="light"] .cube-face {
@@ -1129,17 +1135,17 @@ html[data-theme="light"] .scroll-cue i::after { background: #246bcc; }
   </a>
   <nav class="nav-links" aria-label="章节导航">
     <button type="button" data-go="0">序章</button>
-    <button type="button" data-go="1">命题</button>
-    <button type="button" data-go="2">工作台</button>
-    <button type="button" data-go="3">沙箱</button>
+    <button type="button" data-go="1">题库</button>
+    <button type="button" data-go="2">组卷</button>
+    <button type="button" data-go="3">工具</button>
     <button type="button" data-go="4">下载</button>
   </nav>
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅模式" title="切换深浅模式">
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 14.4A8.4 8.4 0 0 1 9.6 3.8a8.4 8.4 0 1 0 10.6 10.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
   </button>
-  <a class="nav-cta" href="https://gh-proxy.org/https://github.com/Daijincy/jinjuan/releases/download/v5.3.0/jinjuan-v5.3.0.apk">
-    高速下载 v5.3.0
+  <a class="nav-cta" href="https://gh-proxy.org/https://github.com/Daijincy/jinjuan/releases/download/v6.1.4/jinjuan-v6.1.4.apk">
+    高速下载 v6.1.4
     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0 3.2-3.2M8 10 4.8 6.8M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 </header>
@@ -1147,9 +1153,9 @@ html[data-theme="light"] .scroll-cue i::after { background: #246bcc; }
 <!-- ===== 右侧章节索引 ===== -->
 <aside class="chapter-rail" aria-label="滚动章节">
   <div class="chapter-item active" data-ch="0"><span>序章</span><b>01</b></div>
-  <div class="chapter-item" data-ch="1"><span>命题</span><b>02</b></div>
-  <div class="chapter-item" data-ch="2"><span>工作台</span><b>03</b></div>
-  <div class="chapter-item" data-ch="3"><span>沙箱</span><b>04</b></div>
+  <div class="chapter-item" data-ch="1"><span>题库</span><b>02</b></div>
+  <div class="chapter-item" data-ch="2"><span>组卷</span><b>03</b></div>
+  <div class="chapter-item" data-ch="3"><span>工具</span><b>04</b></div>
   <div class="chapter-item" data-ch="4"><span>下载</span><b>05</b></div>
 </aside>
 
@@ -1162,25 +1168,25 @@ html[data-theme="light"] .scroll-cue i::after { background: #246bcc; }
       <div class="scene-inner">
         <div class="hero-copy">
           <div class="hero-tag-row reveal d1">
-            <span class="glass-chip"><i class="dot"></i> v5.3.0 · Android</span>
+            <span class="glass-chip"><i class="dot"></i> v6.1.4 · Android</span>
             <span class="glass-chip">天津中考 · 本地题库</span>
             <span class="glass-chip"><i class="dot"></i> QQ 交流群 1130582395</span>
           </div>
           <div class="hero-title-wrap reveal d2">
-            <div class="hero-kicker">AI PAPER STUDIO <b>开发者 黛槿 · 小PEI同学</b></div>
+            <div class="hero-kicker">LOCAL EXAM STUDIO <b>开发者 黛槿 · 小PEI同学</b></div>
             <h1 class="hero-title">津卷</h1>
             <div class="hero-latin">JINJUAN</div>
           </div>
-          <p class="hero-lead reveal d3">不是把题拼在一起。<br>是让 AI <strong>读懂题型、命制变体、写出答案</strong>，再把一张真正能打印的试卷，交到你手里。</p>
+          <p class="hero-lead reveal d3">从 1552 份天津中考真题与模拟卷，到一张真正能打印的试卷。<br>本地题库、相机扫描、实时天气与 <strong>AI 组卷</strong>，都在津卷。</p>
           <div class="hero-actions reveal d4">
-            <a class="btn-primary" href="https://gh-proxy.org/https://github.com/Daijincy/jinjuan/releases/download/v5.3.0/jinjuan-v5.3.0.apk">
-              高速下载 v5.3.0
+            <a class="btn-primary" href="https://gh-proxy.org/https://github.com/Daijincy/jinjuan/releases/download/v6.1.4/jinjuan-v6.1.4.apk">
+              高速下载 v6.1.4
               <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2.5v9m0 0 3.5-3.5M9 11.5 5.5 8M3.5 14.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <button class="btn-ghost" type="button" data-go="1">看它如何组卷 ↓</button>
+            <button class="btn-ghost" type="button" data-go="1">看看能做什么 ↓</button>
           </div>
           <div class="hero-meta reveal d4">
-            <span>Arm64 · 15.8 MB</span><span><i></i></span><span>Android 8.0+</span><span><i></i></span><span>矢量 PDF · 可复制文字</span>
+            <span>Arm64 · 17.5 MB</span><span><i></i></span><span>Android 8.0+</span><span><i></i></span><span>离线题库 · 本地优先</span>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
@@ -1211,53 +1217,53 @@ html[data-theme="light"] .scroll-cue i::after { background: #246bcc; }
                 <div class="q-lines"><i></i><i style="width:82%"></i></div>
               </div>
               <span class="sheet-page-num">JINJUAN · 01</span>
-              <span class="sheet-stamp">同型变体 · 原创解析</span>
+              <span class="sheet-stamp">本地题库 · 智能组卷</span>
             </div>
-            <span class="glass-chip float-chip f1"><i class="dot"></i> AI 自主命题</span>
+            <span class="glass-chip float-chip f1"><i class="dot"></i> 1626 道本地题库</span>
             <span class="glass-chip float-chip f2">Typst 矢量排版</span>
-            <span class="glass-chip float-chip f3">PDF / 纯文本双输出</span>
+            <span class="glass-chip float-chip f3">拍照扫描 · 自动校正</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== 场景 1：自主命题流水线 ===== -->
+    <!-- ===== 场景 1：本地题库 ===== -->
     <section class="scene s1" data-scene="1">
       <div class="scene-inner">
         <div class="pipeline-copy">
-          <div class="eyebrow reveal d1">02 / 自主命题</div>
-          <h2 class="sec-title reveal d2">不是拼凑，<br><em>是命题。</em></h2>
-          <p class="sec-copy reveal d3">先选学科、年份与难度。AI 从本地题库中匹配资料、抽取题型结构，再命制同型变体、写出原创答案与解析，最后排成一张完整的卷子。</p>
+          <div class="eyebrow reveal d1">02 / 本地题库</div>
+          <h2 class="sec-title reveal d2">1552 份真题，<br><em>装进口袋。</em></h2>
+          <p class="sec-copy reveal d3">2020 年以来的天津中考英语真题与各区一模、二模、三模、结课考试，覆盖七科、共 9007 页原卷。按“类型 → 年份 → 科目”三级联动筛选，配合 1626 道本地题库，离线也能找卷、练卷、出卷。</p>
           <ul class="feature-list reveal d4">
-            <li><span class="feature-icon">01</span><div><b>先找资料，再动笔</b><span>按学科、年份、难度匹配本地题库与样题</span></div></li>
-            <li><span class="feature-icon">02</span><div><b>抽题型，变体命制</b><span>不原题照抄，保留题型结构与考点分布</span></div></li>
-            <li><span class="feature-icon">03</span><div><b>答案与解析原创</b><span>自己验算、推理，把标准答案写进同一份 PDF</span></div></li>
+            <li><span class="feature-icon">01</span><div><b>1626 道题库 · 1552 份资料</b><span>语数英物化道法史七科全覆盖，资料整理至 2020 年及以后</span></div></li>
+            <li><span class="feature-icon">02</span><div><b>三级联动筛选</b><span>类型、年份、科目逐级展开并显示份数，关键词搜索直达</span></div></li>
+            <li><span class="feature-icon">03</span><div><b>原卷阅读与裁切导出</b><span>双击缩放、框选裁切保存图片，或导出 / 打印 PDF</span></div></li>
           </ul>
         </div>
         <div class="pipeline-visual" aria-hidden="true">
-          <span class="glass-chip pipe-float-tag t1">本地题库 · 离线检索</span>
-          <span class="glass-chip pipe-float-tag t2">同型变体 · 考点对齐</span>
+          <span class="glass-chip pipe-float-tag t1">天津中考 · 七科覆盖</span>
+          <span class="glass-chip pipe-float-tag t2">2020 年至今 · 离线可用</span>
           <div class="orbit-wrap">
             <div class="orbit-floor"></div>
             <div class="orbit-ring" id="orbitRing">
-              <div class="orbit-node active" data-node="0"><b>01</b><div><span>本地题库</span><small>匹配资料与样题</small></div></div>
-              <div class="orbit-node" data-node="1"><b>02</b><div><span>定标</span><small>学科 · 年份 · 难度</small></div></div>
-              <div class="orbit-node" data-node="2"><b>03</b><div><span>抽题型</span><small>结构与分值规则</small></div></div>
-              <div class="orbit-node" data-node="3"><b>04</b><div><span>同型变体</span><small>换情境，不换考点</small></div></div>
-              <div class="orbit-node" data-node="4"><b>05</b><div><span>原创答案</span><small>解析与详细步骤</small></div></div>
-              <div class="orbit-node" data-node="5"><b>06</b><div><span>矢量成卷</span><small>Typst 直接编译 PDF</small></div></div>
+              <div class="orbit-node active" data-node="0"><b>01</b><div><span>类型筛选</span><small>一模 · 二模 · 真题</small></div></div>
+              <div class="orbit-node" data-node="1"><b>02</b><div><span>年份筛选</span><small>2020 年至今</small></div></div>
+              <div class="orbit-node" data-node="2"><b>03</b><div><span>科目筛选</span><small>语数英物化道法史</small></div></div>
+              <div class="orbit-node" data-node="3"><b>04</b><div><span>原卷阅读</span><small>9007 页高清原卷</small></div></div>
+              <div class="orbit-node" data-node="4"><b>05</b><div><span>框选裁切</span><small>选一块单独保存</small></div></div>
+              <div class="orbit-node" data-node="5"><b>06</b><div><span>导出打印</span><small>PDF / JPG 原卷</small></div></div>
             </div>
             <div class="orbit-core">
               <small id="coreIndex">STAGE 01</small>
-              <b id="coreTitle">匹配题库</b>
-              <em id="coreSub">资料与样题</em>
+              <b id="coreTitle">类型筛选</b>
+              <em id="coreSub">一模 · 二模 · 真题</em>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== 场景 2：试卷工作台 ===== -->
+    <!-- ===== 场景 2：双引擎组卷 ===== -->
     <section class="scene s2" data-scene="2">
       <div class="scene-inner">
         <div class="studio-visual" aria-hidden="true">
@@ -1265,74 +1271,74 @@ html[data-theme="light"] .scroll-cue i::after { background: #246bcc; }
           <div class="studio-shell" id="studioShell">
             <div class="studio-topbar">
               <div class="window-dots"><i></i><i></i><i></i></div>
-              <strong>智能组卷</strong>
-              <span class="topbar-pill">渠道 · 模型切换</span>
+              <strong>智能组卷 · 双引擎</strong>
+              <span class="topbar-pill">本地规则 / AI</span>
             </div>
             <div class="studio-progress">
-              <div class="studio-progress-row"><span>正在生成数学试卷 · 二改</span><span id="studioPct">68%</span></div>
+              <div class="studio-progress-row"><span>正在生成数学试卷 · 第 2 版</span><span id="studioPct">68%</span></div>
               <div class="studio-bar"><i></i></div>
             </div>
             <div class="studio-chat">
-              <div class="chat-row user"><div class="bubble">把第 18 题改简单一点，压轴保留二次函数。</div></div>
-              <div class="chat-row ai"><div class="bubble">已调整第 18 题第（2）问，保留二次函数压轴，重新编译 <b>/workspace/paper.pdf</b>。<div class="ai-check">已完成 · v3.pdf · 可复制文字矢量 PDF</div></div></div>
+              <div class="chat-row user"><div class="bubble">把第 18 题改难一点，解析写详细些。</div></div>
+              <div class="chat-row ai"><div class="bubble">已调整第 18 题第（2）问并重写解析，新版本已生成。<div class="ai-check">已完成 · 新版本 PDF · 可复制文字矢量 PDF</div></div></div>
               <div class="chat-row user"><div class="bubble">再把选择题选项对齐，题号加粗。</div></div>
             </div>
-            <div class="studio-composer"><span class="composer-text">继续提要求，AI 直接改稿重编译…</span><span class="composer-send">↑</span></div>
+            <div class="studio-composer"><span class="composer-text">继续提修改要求，生成新版本…</span><span class="composer-send">↑</span></div>
           </div>
-          <span class="glass-chip studio-float sf1"><i class="dot"></i> 流式输出</span>
+          <span class="glass-chip studio-float sf1"><i class="dot"></i> 分步进度实时可见</span>
           <span class="glass-chip studio-float sf2">多渠道 · API Key 自接</span>
-          <span class="glass-chip studio-float sf3">历史会话 · 二改续聊</span>
+          <span class="glass-chip studio-float sf3">历史版本 · 二改续聊</span>
         </div>
         <div class="studio-copy">
-          <div class="eyebrow reveal d1">03 / 智能试卷工作台</div>
-          <h2 class="sec-title reveal d2">改卷，<br><em>像聊天一样。</em></h2>
-          <p class="sec-copy reveal d3">首次生成实时显示进度，输出逐字流式呈现。对卷子不满意？直接在工作台说出要求，AI 在沙箱里改稿、重编译，连历史版本一起留下。</p>
+          <div class="eyebrow reveal d1">03 / 双引擎组卷</div>
+          <h2 class="sec-title reveal d2">离线秒出卷，<br><em>AI 接着改。</em></h2>
+          <p class="sec-copy reveal d3">本地规则组卷不联网：选好科目、难度、年份与考区，从 1626 道本地题库抽题，内置 Typst 直接排版；文字卷还能在线作答、交卷判分。要更贴考情，交给 AI 学习 PDF 组卷，一稿多改。</p>
           <ul class="feature-list reveal d4">
-            <li><span class="feature-icon">01</span><div><b>实时流式输出</b><span>思考、执行命令、写文件，步骤看得见</span></div></li>
-            <li><span class="feature-icon">02</span><div><b>多渠道 · 模型随切</b><span>自接 OpenAI 兼容 API Key，支持 http / https，自动获取模型列表</span></div></li>
-            <li><span class="feature-icon">03</span><div><b>历史会话与版本</b><span>每次二改生成新版本 PDF，随时回到过去继续聊</span></div></li>
+            <li><span class="feature-icon">01</span><div><b>本地规则 · 离线秒排</b><span>真题原图优先零失真；文字模拟卷支持作答、判分与解析对照</span></div></li>
+            <li><span class="feature-icon">02</span><div><b>AI 学习 PDF 组卷</b><span>先匹配资料再命制同型变体，原创答案解析，PDF / 纯文本任选</span></div></li>
+            <li><span class="feature-icon">03</span><div><b>一稿多改 · 版本留存</b><span>工作台继续提修改要求，每次生成新版本并保留历史记录</span></div></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ===== 场景 3：裸 Linux 沙箱 ===== -->
+    <!-- ===== 场景 3：学习工具与主页 ===== -->
     <section class="scene s3" data-scene="3">
       <div class="scene-inner">
         <div class="sandbox-copy">
-          <div class="eyebrow reveal d1">04 / 本机沙箱</div>
-          <h2 class="sec-title reveal d2">给 AI 一间<br><span class="thin">自己的</span><em>工位。</em></h2>
-          <p class="sec-copy reveal d3">不再强迫模型吐 JSON。手机里只留一个裸 Alpine Linux 微环境，AI 自己检查环境、装工具、写 Typst、看报错、修错，直到编译出真正的矢量 PDF。</p>
+          <div class="eyebrow reveal d1">04 / 学习工具与主页</div>
+          <h2 class="sec-title reveal d2">扫描、天气、一言，<br><span class="thin">都在</span><em>一处。</em></h2>
+          <p class="sec-copy reveal d3">学习工具整合试卷扫描与试卷库：拍照自动找四角、透视校正，五种滤镜与多页排序，一键导出 PDF 或 JPG。回到主页，三源融合实时天气与 5934 句离线一言，陪你把每一天的备考安排明白。</p>
           <ul class="feature-list reveal d4">
-            <li><span class="feature-icon">01</span><div><b>PRoot + Alpine 本机运行</b><span>不在云端排队，工具链由 AI 按需配齐</span></div></li>
-            <li><span class="feature-icon">02</span><div><b>可复制文字的矢量 PDF</b><span>不是图片截图；公式标准、字号清晰、直接打印</span></div></li>
-            <li><span class="feature-icon">03</span><div><b>PDF / 纯文本可选</b><span>要成卷就编译 PDF，只要内容就快速出纯文本</span></div></li>
+            <li><span class="feature-icon">01</span><div><b>拍照扫描 · 文档校正</b><span>DocAligner 端侧模型自动找边，增强 / 去阴影 / 灰度 / 黑白五种滤镜</span></div></li>
+            <li><span class="feature-icon">02</span><div><b>三源融合实时天气</b><span>小米天气 · 中国天气网 · Open-Meteo，24 小时与 7 天预报，15 分钟自动更新</span></div></li>
+            <li><span class="feature-icon">03</span><div><b>5934 句离线一言</b><span>12 个类目金句，支持换一句、复制与全库搜索，完全离线</span></div></li>
           </ul>
         </div>
         <div class="sandbox-visual" aria-hidden="true">
-          <span class="glass-chip sandbox-float sf1"><i class="dot"></i> 无强制 JSON</span>
-          <span class="glass-chip sandbox-float sf2">AI 自主修错重试</span>
+          <span class="glass-chip sandbox-float sf1"><i class="dot"></i> 本机离线处理</span>
+          <span class="glass-chip sandbox-float sf2">五种滤镜 · 多页排序</span>
           <div class="pdf-float">
-            <span class="pdf-icon">PDF</span>
-            <div><b>paper.pdf</b><small>vector · text copyable</small></div>
+            <span class="pdf-icon">SCAN</span>
+            <div><b>扫描件.pdf</b><small>2200px · 本机离线</small></div>
           </div>
           <div class="cube-orbit">
             <div class="cube-ring"></div>
             <div class="cube" id="cube">
-              <div class="cube-face front"><b>Alpine</b><small>裸 LINUX</small><code>sh · apk</code></div>
-              <div class="cube-face right"><b>PRoot</b><small>USER SPACE</small><code>arm64-v8a</code></div>
-              <div class="cube-face back"><b>Typst</b><small>TYPESETTING</small><code>0.12</code></div>
-              <div class="cube-face left"><b>PDF</b><small>VECTOR OUTPUT</small><code>%PDF-</code></div>
-              <div class="cube-face top"><b>AI</b><small>AGENT</small></div>
+              <div class="cube-face front"><b>扫描</b><small>DOCALIGNER</small><code>端侧离线</code></div>
+              <div class="cube-face right"><b>天气</b><small>三源融合</small><code>实时更新</code></div>
+              <div class="cube-face back"><b>一言</b><small>5934 句</small><code>12 类目</code></div>
+              <div class="cube-face left"><b>玻璃</b><small>NEXIOUI</small><code>四档材质</code></div>
+              <div class="cube-face top"><b>津卷</b><small>JINJUAN</small></div>
             </div>
           </div>
           <div class="terminal">
-            <div class="term-bar"><span class="window-dots" style="margin:0"><i></i><i></i><i></i></span> /workspace — 津卷 Linux 沙箱</div>
+            <div class="term-bar"><span class="window-dots" style="margin:0"><i></i><i></i><i></i></span> 学习工具 — 本机离线</div>
             <div class="term-body">
-              <div class="prompt" data-line="0"><span class="prompt">$</span> command -v typst || apk add --no-cache typst font-wqy-zenhei</div>
-              <div data-line="1">→ installing typst 0.12 · WenQuanYi Zen Hei …</div>
-              <div class="prompt" data-line="2"><span class="prompt">$</span> typst compile /workspace/paper.typ /workspace/paper.pdf</div>
-              <div data-line="3"><span class="ok">✓</span> paper.pdf · 矢量文字 · 公式标准 · 可直接打印</div>
+              <div class="prompt" data-line="0"><span class="prompt">$</span> scan paper --align</div>
+              <div data-line="1">→ DocAligner 自动找边 · 透视拉正完成</div>
+              <div class="prompt" data-line="2"><span class="prompt">$</span> scan --enhance --export pdf</div>
+              <div data-line="3"><span class="ok">✓</span> 扫描件.pdf · 2200px · 已保存到下载</div>
             </div>
           </div>
         </div>
@@ -1346,29 +1352,32 @@ html[data-theme="light"] .scroll-cue i::after { background: #246bcc; }
           <div class="cta-orbit"></div>
           <div class="eyebrow reveal d1">05 / 下载</div>
           <h2 class="cta-title reveal d2">把下一张试卷，<br><em>交给津卷。</em></h2>
-          <p class="cta-sub reveal d3">津卷 v5.3.0 最新版 · 面向天津中考的 AI 组卷工作台。下载安装，输入你自己的 API 渠道，从一张真正能打印的试卷开始。</p>
+          <p class="cta-sub reveal d3">津卷 v6.1.4 最新版 · 天津中考本地离线题库、试卷扫描与 AI 组卷工作台。下载安装，离线也能找卷、练卷、出卷。</p>
           <div class="cta-meta reveal d3">
-            <span class="glass-chip">v5.3.0 · versionCode 47</span>
-            <span class="glass-chip">Arm64 · 15.8 MB</span>
+            <span class="glass-chip">v6.1.4 · versionCode 55</span>
+            <span class="glass-chip">Arm64 · 17.5 MB</span>
             <span class="glass-chip">Android 8.0+</span>
             <span class="glass-chip"><i class="dot"></i> gh-proxy 国内加速</span>
           </div>
-          <div class="cta-notes reveal d4" aria-label="v5.3.0 更新说明">
-            <span><b>换源提速</b>离线资源走 GitHub + gh-proxy</span>
-            <span><b>隐私更新</b>隐私政策升至 v5.3.0</span>
-            <span><b>稳定修复</b>导出保存与下载校验</span>
+          <div class="cta-notes reveal d4" aria-label="v6.1.4 更新说明">
+            <div class="cta-notes-title">v6.1.4 更新说明</div>
+            <ul>
+              <li><b>形变提速</b><span>设置页与试卷库转场改用冻结快照 + 半分辨率模糊，修复低帧率卡顿</span></li>
+              <li><b>更新引导</b><span>覆盖升级后首启展示两页版本更新内容，同版本仅展示一次</span></li>
+              <li><b>日常焕新</b><span>主页上线三源实时天气与 5934 句离线一言，学习工具整合扫描与试卷库</span></li>
+            </ul>
           </div>
           <div class="cta-actions reveal d4">
-            <a class="btn-primary" href="https://gh-proxy.org/https://github.com/Daijincy/jinjuan/releases/download/v5.3.0/jinjuan-v5.3.0.apk">
-              高速下载 v5.3.0 APK
+            <a class="btn-primary" href="https://gh-proxy.org/https://github.com/Daijincy/jinjuan/releases/download/v6.1.4/jinjuan-v6.1.4.apk">
+              高速下载 v6.1.4 APK
               <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2.5v9m0 0 3.5-3.5M9 11.5 5.5 8M3.5 14.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn-ghost" href="https://github.com/Daijincy/jinjuan/releases/download/v5.3.0/jinjuan-v5.3.0.apk" target="_blank" rel="noopener">GitHub 源站下载 ↗</a>
+            <a class="btn-ghost" href="https://github.com/Daijincy/jinjuan/releases/download/v6.1.4/jinjuan-v6.1.4.apk" target="_blank" rel="noopener">GitHub 源站下载 ↗</a>
           </div>
           <div class="cta-foot reveal d4">
             <span>© 2026 Daijincy · JinJuan 津卷 &nbsp;·&nbsp; 开发者 黛槿 · 小PEI同学 &nbsp;·&nbsp; QQ 交流群 1130582395</span>
-            <span class="cta-sha">SHA-256 f749a714…2f0b4408</span>
-            <span><a href="https://github.com/Daijincy/jinjuan" target="_blank" rel="noopener">GitHub 仓库 ↗</a> &nbsp;·&nbsp; <a href="https://github.com/Daijincy/jinjuan/releases/tag/v5.3.0" target="_blank" rel="noopener">Release Notes ↗</a></span>
+            <span class="cta-sha">SHA-256 abd193aa…5c06a76</span>
+            <span><a href="https://github.com/Daijincy/jinjuan" target="_blank" rel="noopener">GitHub 仓库 ↗</a> &nbsp;·&nbsp; <a href="https://github.com/Daijincy/jinjuan/releases/tag/v6.1.4" target="_blank" rel="noopener">Release Notes ↗</a></span>
           </div>
         </div>
       </div>
@@ -1446,12 +1455,12 @@ html[data-theme="light"] .scroll-cue i::after { background: #246bcc; }
     [0.86, 1.00]
   ];
   var pipeline = [
-    ['匹配题库', '资料与样题'],
-    ['定标', '学科 · 年份 · 难度'],
-    ['抽题型', '结构与分值规则'],
-    ['同型变体', '换情境，不换考点'],
-    ['原创答案', '解析与详细步骤'],
-    ['矢量成卷', 'Typst 直接编译 PDF']
+    ['类型筛选', '一模 · 二模 · 真题'],
+    ['年份筛选', '2020 年至今'],
+    ['科目筛选', '语数英物化道法史'],
+    ['原卷阅读', '9007 页高清原卷'],
+    ['框选裁切', '选一块单独保存'],
+    ['导出打印', 'PDF / JPG 原卷']
   ];
 
   var maxScroll = 0;
