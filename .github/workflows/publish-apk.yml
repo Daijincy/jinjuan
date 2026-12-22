@@ -16,7 +16,26 @@ jobs:
     steps:
       - name: Download and verify APK
         run: |
-          curl --http1.1 -L --fail --retry 5 --retry-all-errors --retry-delay 3 -o jinjuan-v6.1.4.apk "https://aka.doubaocdn.com/s/RloFjAhIM6"
+          URL="https://aka.doubaocdn.com/s/RloFjAhIM6"
+          SIZE=18357707
+          N=8
+          CHUNK=$(( (SIZE + N - 1) / N ))
+          pids=""
+          for i in 0 1 2 3 4 5 6 7; do
+            START=$((i * CHUNK))
+            END=$((START + CHUNK - 1))
+            if [ $END -ge $((SIZE - 1)) ]; then END=$((SIZE - 1)); fi
+            (
+              for attempt in 1 2 3; do
+                curl --http1.1 -L --fail --max-time 120 -r "$START-$END" -o "part.$i" "$URL" && exit 0
+                echo "part $i retry $attempt"; sleep 2
+              done
+              exit 1
+            ) &
+            pids="$pids $!"
+          done
+          for pid in $pids; do wait "$pid" || exit 1; done
+          cat part.0 part.1 part.2 part.3 part.4 part.5 part.6 part.7 > jinjuan-v6.1.4.apk
           ls -lh jinjuan-v6.1.4.apk
           echo "abd193aa7db054ab0a134ac679bd37ee6d28f98bdd2f3bc71b807bcfe5c06a76  jinjuan-v6.1.4.apk" | sha256sum -c -
 
