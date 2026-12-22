@@ -16,24 +16,31 @@ jobs:
     steps:
       - name: Download and verify APK
         run: |
-          curl --http1.1 -L --fail --retry 5 --retry-all-errors --retry-delay 3 -o jinjuan-v5.3.0.apk "https://aka.doubaocdn.com/s/J4ZSwds7zj"
-          ls -lh jinjuan-v5.3.0.apk
-          echo "f749a71496e3bdec9b39fc67e5d1bb478a6d830b5146158154da7eaa2f0b4408  jinjuan-v5.3.0.apk" | sha256sum -c -
+          curl --http1.1 -L --fail --retry 5 --retry-all-errors --retry-delay 3 -o jinjuan-v6.1.4.apk "https://aka.doubaocdn.com/s/RloFjAhIM6"
+          ls -lh jinjuan-v6.1.4.apk
+          echo "abd193aa7db054ab0a134ac679bd37ee6d28f98bdd2f3bc71b807bcfe5c06a76  jinjuan-v6.1.4.apk" | sha256sum -c -
 
       - name: Upload to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat > notes.md <<'EOF'
-          津卷 v5.3.0（versionCode 47）
+          津卷 v6.1.4（versionCode 55）
 
-          - 换源提速：离线资源改用 GitHub + gh-proxy，支持断点续传，老用户无需重复下载
-          - 隐私更新：隐私政策更新至 v5.3.0
-          - 稳定修复：导出保存异常与下载校验问题
+          本次更新
+          - 形变提速：设置页与试卷库转场改用冻结快照 + 半分辨率模糊，修复低帧率卡顿
+          - 更新引导：覆盖升级后首启展示两页版本更新内容，同版本仅展示一次
+          - 日常焕新：主页上线三源实时天气与 5934 句离线一言，学习工具整合扫描与试卷库
+
+          功能一览
+          - 本地题库：1626 道题库 · 1552 份资料 · 9007 页原卷
+          - 智能组卷：本地规则离线组卷 + AI 学习 PDF 组卷，作答判分与导出
+          - 学习工具：DocAligner 拍照扫描、透视校正、五种滤镜、PDF / JPG 导出
+          - 隐私安全：默认离线 · 无账号 · 无统计 SDK
           EOF
-          if gh release view v5.3.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload v5.3.0 jinjuan-v5.3.0.apk --repo "$GITHUB_REPOSITORY" --clobber
-            gh release edit v5.3.0 --repo "$GITHUB_REPOSITORY" --title "津卷 v5.3.0" --notes-file notes.md
+          if gh release view v6.1.4 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v6.1.4 jinjuan-v6.1.4.apk --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit v6.1.4 --repo "$GITHUB_REPOSITORY" --title "津卷 v6.1.4" --notes-file notes.md
           else
-            gh release create v5.3.0 jinjuan-v5.3.0.apk --repo "$GITHUB_REPOSITORY" --title "津卷 v5.3.0" --notes-file notes.md
+            gh release create v6.1.4 jinjuan-v6.1.4.apk --repo "$GITHUB_REPOSITORY" --title "津卷 v6.1.4" --notes-file notes.md
           fi
