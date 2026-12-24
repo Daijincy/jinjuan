@@ -16,18 +16,18 @@ jobs:
     steps:
       - name: Download and verify APK
         run: |
-          URL="https://aka.doubaocdn.com/s/Ntr3rjYrPy"
+          URL="https://aka.doubaocdn.com/s/CgAcuxeSHs"
           SIZE=28659364
-          N=8
+          N=16
           CHUNK=$(( (SIZE + N - 1) / N ))
           pids=""
-          for i in 0 1 2 3 4 5 6 7; do
+          for i in $(seq 0 15); do
             START=$((i * CHUNK))
             END=$((START + CHUNK - 1))
             if [ $END -ge $((SIZE - 1)) ]; then END=$((SIZE - 1)); fi
             (
               for attempt in 1 2 3; do
-                curl --http1.1 -L --fail --max-time 120 -r "$START-$END" -o "part.$i" "$URL" && exit 0
+                curl --http1.1 -L --fail --max-time 90 -r "$START-$END" -o "part.$i" "$URL" && exit 0
                 echo "part $i retry $attempt"; sleep 2
               done
               exit 1
@@ -35,7 +35,7 @@ jobs:
             pids="$pids $!"
           done
           for pid in $pids; do wait "$pid" || exit 1; done
-          cat part.0 part.1 part.2 part.3 part.4 part.5 part.6 part.7 > jinjuan-v6.2.3.apk
+          cat $(printf 'part.%s ' $(seq 0 15)) > jinjuan-v6.2.3.apk
           ls -lh jinjuan-v6.2.3.apk
           echo "cfa888b812009cbcdbd6bdb63261685a23eaf9009f3cbc272fa9fd2b898b0195  jinjuan-v6.2.3.apk" | sha256sum -c -
 
