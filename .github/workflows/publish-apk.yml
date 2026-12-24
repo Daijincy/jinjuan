@@ -16,8 +16,8 @@ jobs:
     steps:
       - name: Download and verify APK
         run: |
-          URL="https://aka.doubaocdn.com/s/RloFjAhIM6"
-          SIZE=18357707
+          URL="https://aka.doubaocdn.com/s/Ntr3rjYrPy"
+          SIZE=28659364
           N=8
           CHUNK=$(( (SIZE + N - 1) / N ))
           pids=""
@@ -35,31 +35,30 @@ jobs:
             pids="$pids $!"
           done
           for pid in $pids; do wait "$pid" || exit 1; done
-          cat part.0 part.1 part.2 part.3 part.4 part.5 part.6 part.7 > jinjuan-v6.1.4.apk
-          ls -lh jinjuan-v6.1.4.apk
-          echo "abd193aa7db054ab0a134ac679bd37ee6d28f98bdd2f3bc71b807bcfe5c06a76  jinjuan-v6.1.4.apk" | sha256sum -c -
+          cat part.0 part.1 part.2 part.3 part.4 part.5 part.6 part.7 > jinjuan-v6.2.3.apk
+          ls -lh jinjuan-v6.2.3.apk
+          echo "cfa888b812009cbcdbd6bdb63261685a23eaf9009f3cbc272fa9fd2b898b0195  jinjuan-v6.2.3.apk" | sha256sum -c -
 
       - name: Upload to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat > notes.md <<'EOF'
-          津卷 v6.1.4（versionCode 55）
+          津卷 v6.2.3（versionCode 60）
 
           本次更新
-          - 形变提速：设置页与试卷库转场改用冻结快照 + 半分辨率模糊，修复低帧率卡顿
-          - 更新引导：覆盖升级后首启展示两页版本更新内容，同版本仅展示一次
-          - 日常焕新：主页上线三源实时天气与 5934 句离线一言，学习工具整合扫描与试卷库
+          - 小槿 AI 答疑：主页与学习中心新增统一小槿卡片，支持讲题答疑、错因诊断、作文批改、学习规划
+          - 更多 AI 功能：最近 30 个对话的多会话历史、多轮上下文、复制回答与来源回跳；未配置 AI 时本地题库兜底
+          - 练习页联动：分步提示、错因分析、主观题批改统一为小槿，新增继续问小槿、错题分析与提分规划
+          - UI 与修复：沿用津卷统一动效，修复模式切换状态滞后、超长会话截断、键盘焦点残留与卡片输入区域问题
 
-          功能一览
-          - 本地题库：1626 道题库 · 1552 份资料 · 9007 页原卷
-          - 智能组卷：本地规则离线组卷 + AI 学习 PDF 组卷，作答判分与导出
-          - 学习工具：DocAligner 拍照扫描、透视校正、五种滤镜、PDF / JPG 导出
-          - 隐私安全：默认离线 · 无账号 · 无统计 SDK
+          构建校验
+          - 包名 com.jinjuan.app · v6.2.3 / versionCode 60 · 约 28 MB
+          - 签名证书与上一版一致，可直接覆盖安装；权限未新增
           EOF
-          if gh release view v6.1.4 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload v6.1.4 jinjuan-v6.1.4.apk --repo "$GITHUB_REPOSITORY" --clobber
-            gh release edit v6.1.4 --repo "$GITHUB_REPOSITORY" --title "津卷 v6.1.4" --notes-file notes.md
+          if gh release view v6.2.3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v6.2.3 jinjuan-v6.2.3.apk --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit v6.2.3 --repo "$GITHUB_REPOSITORY" --title "津卷 v6.2.3" --notes-file notes.md
           else
-            gh release create v6.1.4 jinjuan-v6.1.4.apk --repo "$GITHUB_REPOSITORY" --title "津卷 v6.1.4" --notes-file notes.md
+            gh release create v6.2.3 jinjuan-v6.2.3.apk --repo "$GITHUB_REPOSITORY" --title "津卷 v6.2.3" --notes-file notes.md
           fi
